@@ -1,0 +1,6 @@
+.audio-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 22px;margin:18px 0 12px;padding:16px 18px;border:1px solid #42606a55;background:#07121bcc;border-radius:4px}
+.audio-controls label{display:grid;grid-template-columns:auto minmax(55px,1fr) 48px;align-items:center;gap:10px;font-size:16px;color:#b4cfd3;min-width:0}
+.audio-controls output{font-size:16px;text-align:right;color:#83d3c2;font-variant-numeric:tabular-nums}
+.audio-controls input{width:100%;min-width:0;height:28px;margin:0;accent-color:#83d3c2;cursor:pointer}
+.audio-controls input:focus-visible{outline:2px solid #f1c970;outline-offset:3px}
+@media(max-width:1000px){.audio-controls{grid-template-columns:1fr;gap:10px}.audio-controls label{grid-template-columns:88px minmax(80px,1fr) 48px}}

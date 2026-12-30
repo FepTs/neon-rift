@@ -1,0 +1,27 @@
+.challenge-entry-row{gap:14px;pointer-events:none}
+.challenge-entry-row button{pointer-events:auto}
+#endlessBtn{border-color:#a99bff80;color:#e0d8ff;background:linear-gradient(115deg,#292546,#101d30)}
+#endlessBtn span{font:26px/1 Georgia}
+.frontier{position:fixed;inset:0;background:#060f1d;isolation:isolate;overflow:hidden;color:#efffff}
+.frontier canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.front-pause,.front-back{border:1px solid #597c91;background:#102638;color:#ccecfb;padding:11px 18px;font:600 15px 'Segoe UI','Microsoft YaHei',sans-serif;cursor:pointer}
+.front-pause:hover,.front-back:hover{border-color:#83ffdf;color:#83ffdf}
+.front-pause{position:absolute;top:20px;right:24px}
+.front-menu:not([hidden]){position:absolute;inset:0;display:flex;overflow:auto;background:#040c18a6;padding:18px}
+.front-menu section{margin:auto;width:min(100%,750px);background:linear-gradient(145deg,#11293bf7,#080e20fc);border:1px solid #528598;padding:clamp(18px,4vw,42px);box-shadow:0 24px 100px #020714bb;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%)}
+.front-menu small{color:#82ffdc;letter-spacing:3px}
+.front-menu h2{margin:12px 0;font-size:clamp(28px,4vw,46px);letter-spacing:5px}
+.front-menu p{margin:14px 0;color:#b6cddd;line-height:1.75;font-size:15px}
+.front-legend,.front-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.front-legend div,.front-cards button{border-left:2px solid var(--zone,#82ffdc);padding:12px 16px;background:#ffffff06;color:#bdd1e0;font-size:14px}
+.front-menu b{display:block;margin-bottom:6px;color:var(--zone,#effaff);font-size:17px}
+.front-cards{grid-template-columns:repeat(3,1fr)}
+.front-cards button{min-height:155px;text-align:left;line-height:1.6;white-space:normal}
+.front-cards button:hover{background:#63efd321}
+.front-cards b{margin:12px 0}
+@media(min-width:761px) and (max-width:1000px){.challenge-entry-row{width:calc(100% - 382px)}.challenge-entry-row .challenge-entry{width:calc(50% - 7px)}.challenge-entry-row i{display:none}.challenge-entry-row .challenge-entry b{font-size:13px}}
+@media(max-width:760px){.challenge-entry-row{height:auto;margin:0 0 10px;transform:none}.challenge-entry-row .challenge-entry{width:calc(50% - 7px)}}
+@media(max-width:1150px){.challenge-entry-row .challenge-entry{gap:5px;padding:8px}.challenge-entry b{letter-spacing:0;font-size:14px}.challenge-entry i{font-size:11px}}
+@media(min-width:1001px) and (max-width:1150px){#bossChallengeBtn:disabled i{display:none}}
+@media(max-width:760px){.front-cards,.front-legend{grid-template-columns:1fr}.front-cards button{min-height:0}.front-cards b{margin:4px 0}}
+@media(max-width:480px){.challenge-entry-row i{display:none}}

@@ -1,0 +1,20 @@
+/* 强化卡由中央展开；特效只作用于强化选择，不影响其他卡片页面。 */
+#overlay.upgrade-enter .upgrade-options{perspective:1100px;isolation:isolate}
+#overlay.upgrade-enter .upgrade-options>.card{backface-visibility:hidden;animation:upgrade-unfold-center .34s cubic-bezier(.2,.75,.2,1) both}
+#overlay.upgrade-enter .upgrade-options>.card:first-child{animation-name:upgrade-unfold-left;animation-delay:.04s}
+#overlay.upgrade-enter .upgrade-options>.card:nth-child(2){animation-delay:.02s}
+#overlay.upgrade-enter .upgrade-options>.card:nth-child(3){animation-name:upgrade-unfold-right;animation-delay:.04s}
+#overlay .upgrade-options>.upgrade-performance{border-color:#80ffdcaa;box-shadow:inset 0 0 22px #80ffdc12,0 0 18px #80ffdc14}
+#overlay .upgrade-options>.upgrade-performance:before{height:3px;opacity:1}
+#overlay .upgrade-options>.upgrade-rare{border-color:#efd19dcc;box-shadow:inset 0 0 30px #dcb5ff12,0 0 24px #c496ff38;background:linear-gradient(145deg,#392d49f2,#101b2ef2)}
+#overlay .upgrade-options>.upgrade-rare:before{height:3px;background:linear-gradient(90deg,#b292ff,#fff2ce,#92e9ff);opacity:1}
+#overlay .upgrade-options>.upgrade-rare:after{content:"";position:absolute;inset:-35% -80%;pointer-events:none;background:linear-gradient(110deg,transparent 42%,#fff5db00 46%,#fff5db42 50%,#b8dfff20 53%,transparent 58%);transform:translateX(-80%);animation:upgrade-shimmer 4.5s ease-in-out .35s infinite}
+@keyframes upgrade-unfold-left{from{opacity:0;transform:translateX(calc(100% + 18px)) scale(.72) rotateY(78deg)}to{opacity:1;transform:translateX(0) scale(1) rotateY(0)}}
+@keyframes upgrade-unfold-center{from{opacity:0;transform:scale(.72) rotateY(78deg)}to{opacity:1;transform:scale(1) rotateY(0)}}
+@keyframes upgrade-unfold-right{from{opacity:0;transform:translateX(calc(-100% - 18px)) scale(.72) rotateY(-78deg)}to{opacity:1;transform:translateX(0) scale(1) rotateY(0)}}
+@keyframes upgrade-shimmer{0%,12%{transform:translateX(-80%)}35%,100%{transform:translateX(80%)}}
+@media(max-width:760px){
+  @keyframes upgrade-unfold-left{from{opacity:0;transform:translateY(calc(100% + 16px)) scale(.8) rotateY(70deg)}to{opacity:1;transform:translateY(0) scale(1) rotateY(0)}}
+  @keyframes upgrade-unfold-right{from{opacity:0;transform:translateY(calc(-100% - 16px)) scale(.8) rotateY(-70deg)}to{opacity:1;transform:translateY(0) scale(1) rotateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){#overlay.upgrade-enter .upgrade-options>.card,#overlay .upgrade-options>.upgrade-rare:after{animation:none!important}}

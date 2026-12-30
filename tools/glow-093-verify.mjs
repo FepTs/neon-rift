@@ -1,0 +1,7 @@
+/* Verify that batched projectiles still contribute to the glow buffer. */
+import path from 'node:path';import os from 'node:os';import assert from 'node:assert/strict';import {pathToFileURL} from 'node:url';
+const root=path.resolve(import.meta.dirname,'..'),dep=process.env.RIFT_PLAYWRIGHT||path.join(os.tmpdir(),'rift-qa-deps/node_modules/playwright-core/index.mjs');
+const {chromium}=await import(pathToFileURL(dep));const browser=await chromium.launch({executablePath:process.env.RIFT_BROWSER||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true,args:['--disable-gpu','--allow-file-access-from-files']});
+const page=await browser.newPage();await page.goto(pathToFileURL(path.join(root,'index.html')).href);
+const result=await page.evaluate(()=>{const cv=document.createElement('canvas');cv.width=cv.height=300;cv.style.width='300px';cv.style.height='300px';document.body.append(cv);const r=createRiftCanvasRenderer(cv),c=r.context;c.fillStyle='#000';c.fillRect(0,0,300,300);r.begin();const group=[{x:150,y:150,r:8}];group.color='#ff55aa';r.bulletGroups([group],false);const before=[...cv.getContext('2d').getImageData(163,150,1,1).data],emissions=r.emissions;r.composite();return {before,after:[...cv.getContext('2d').getImageData(163,150,1,1).data],emissions};});
+assert.equal(result.emissions,1);assert.ok(result.after[0]>result.before[0],JSON.stringify(result));console.log(JSON.stringify(result));await browser.close();

@@ -1,0 +1,108 @@
+{
+  "version": 2,
+  "demoRevision": 8,
+  "unlocks": [
+    "classes:mage",
+    "actives:rage",
+    "actives:shield",
+    "passives:stride",
+    "modules:core:standard",
+    "modules:mobility:standard",
+    "weapons:mage:standard",
+    "weapons:blade:standard",
+    "weapons:warden:standard"
+  ],
+  "wallet": 0,
+  "best": 0,
+  "wins": 0,
+  "runs": 0,
+  "totalEarned": 0,
+  "talents": {
+    "vital": 0,
+    "recovery": 0,
+    "reserve": 0,
+    "edge": 0,
+    "flow": 0,
+    "focus": 0,
+    "pull": 0,
+    "inherit": 0,
+    "shell": 0,
+    "graceMemory": 0,
+    "optics": 0,
+    "precision": 0,
+    "bounty": 0,
+    "insight": 0,
+    "reroll": 0,
+    "orbital": 0,
+    "tactics": 0,
+    "protocol": 0,
+    "timing": 0
+  },
+  "history": [],
+  "achievements": [],
+  "title": "",
+  "stats": {
+    "kills": 0,
+    "dashKills": 0,
+    "bestCombo": 0,
+    "perfectRooms": 0,
+    "perfectDodges": 0,
+    "parries": 0,
+    "casts": 0,
+    "purged": 0,
+    "winsStandard": 0,
+    "winsHard": 0,
+    "winsNightmare": 0,
+    "secretFound": 0,
+    "flawlessFinal": 0,
+    "lastLight": 0,
+    "perfectDance": 0,
+    "tenRoomClassesWon": [],
+    "nightmareClassesWon": [],
+    "tenRoomWins": 0,
+    "crystalsTriggered": 0,
+    "companionsMax": 0,
+    "maxMechanisms": 0,
+    "flawlessAbyssMid": 0,
+    "rapidDodges": 0,
+    "hardestNightmare": 0,
+    "renewals": 0
+  },
+  "settings": {
+    "sound": false,
+    "shake": true,
+    "range": true
+  },
+  "loadout": {
+    "weapons": {
+      "mage": "standard",
+      "blade": "standard",
+      "warden": "standard"
+    },
+    "classId": "mage",
+    "difficulty": "standard",
+    "actives": [
+      "rage",
+      "shield"
+    ],
+    "passive": "stride",
+    "modules": {
+      "core": "standard",
+      "mobility": "standard"
+    }
+  },
+  "bindings": {
+    "up": "KeyW",
+    "down": "KeyS",
+    "left": "KeyA",
+    "right": "KeyD",
+    "dash": "Space",
+    "skill": "KeyJ",
+    "extra0": "KeyK",
+    "extra1": "KeyL",
+    "pause": "Escape",
+    "build": "Tab",
+    "mute": "KeyM",
+    "reroll": "KeyR"
+  }
+}

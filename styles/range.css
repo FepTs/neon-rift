@@ -1,0 +1,47 @@
+/* 开发者靶场：编辑器独立滚动，战斗中复用顶部任务栏空间。 */
+#overlay:has(#rangePanel){padding:16px;background:#02071287}
+#rangePanel{width:min(1150px,100%);height:min(840px,95vh);display:flex;flex-direction:column;gap:12px;padding:clamp(14px,2vw,28px);border:1px solid #315663;background:linear-gradient(135deg,#0b202c,#071220 60%);color:#e6f6fa;pointer-events:auto}
+#rangePanel :is(header,footer,.range-tools,.range-config,.range-modes),#rangeHud :is(div,nav){display:flex;align-items:center;justify-content:space-between;gap:10px}
+#rangePanel :is(header,footer){position:static;pointer-events:auto}
+#rangePanel h2{margin:4px 0 0;font-size:30px;line-height:1.15}
+#rangePanel button,#rangePanel select,#rangePanel input,#rangeHud button{font:inherit;font-size:15px;line-height:1.45;letter-spacing:0;border:1px solid #355368;border-radius:4px;background:#0a1828;color:#c9e5ec;padding:9px 14px;min-width:0;min-height:0}
+#rangePanel :is(button:hover,button[aria-pressed=true],input:focus,select:focus),#rangeHud button:hover{border-color:#70dec9;color:var(--mint);background:#103636}
+#rangePanel #rangeStart{background:var(--mint);color:#041722;font-size:17px;font-weight:800;min-width:158px}
+#rangePanel .range-config label{display:flex;align-items:center;gap:12px;min-width:0;flex:1;color:#9dbac8;font-size:15px;white-space:nowrap}
+#rangeSource{max-width:530px;flex:1}
+#rangePanel .range-kit{font-size:15px;color:var(--mint)}
+#rangePanel :is(p,small){font-size:14px;line-height:1.55;color:#a6bfcc;margin:0}
+#rangeNote{color:#ffcb88}
+#rangePanel .range-body{display:grid;grid-template-columns:minmax(0,1fr) 27%;min-height:0;flex:1;gap:20px}
+#rangePanel :is(.range-catalog,aside){display:flex;flex-direction:column;min-height:0;gap:12px}
+#rangePanel aside{border-left:1px solid #2c4556;padding-left:18px}
+#rangePanel .range-tools{font-size:16px}
+#rangeSearch{flex:1}
+#rangeCards,#rangePicks{overflow:auto;min-height:0;scrollbar-color:#34566a transparent;padding-right:6px}
+#rangeCards{display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-content:start}
+#rangeCards button{height:auto;text-align:left;display:grid;grid-template-columns:1fr auto;gap:6px;padding:13px;background:linear-gradient(110deg,#102737,#0b1828)}
+#rangeCards b{font-size:16px;color:#e5faf9}
+#rangeCards em{font:15px Consolas,monospace;color:#7decd1}
+#rangeCards small{grid-column:1/-1}
+#rangePicks :is(button,div){display:flex;justify-content:space-between;width:100%;margin-bottom:6px;font-size:15px}
+#rangePicks span{color:var(--mint)}
+#rangePicks div{color:#f4cc8b}
+#rangePanel footer{position:static;border-top:1px solid #294554;padding-top:12px}
+#hud.in-range :is(.hud-center,.score,.xp,#nextReward,.statline){display:none}
+#hud.in-range .hud-right{grid-column:3}
+#rangeHud{position:absolute;left:50%;top:0;transform:translateX(-50%);pointer-events:auto;white-space:nowrap;background:#051220db;padding:4px 14px 7px;font-size:14px;color:#a3bccb;font-variant-numeric:tabular-nums}
+#rangeHud b{color:#82ffde;font-size:21px}
+#rangeHud div{gap:22px;margin-bottom:5px}
+#rangeHud button{padding:3px 12px;font-size:14px}
+@media(max-width:1050px){#hud.in-range .hud-left{display:none}#rangeHud{left:0;transform:none}#rangeCards{grid-template-columns:1fr}#rangePanel .range-body{grid-template-columns:minmax(0,1fr) 34%}}
+@media(max-width:680px){#rangePanel{height:auto;min-height:92vh}#rangePanel .range-config{flex-wrap:wrap}#rangePanel .range-config label{flex-basis:100%}#rangePanel .range-body{display:flex;flex-direction:column}#rangeCards{max-height:40vh}#rangePicks{max-height:22vh}#rangePanel aside{border:none;padding:0}#rangePanel footer{flex-direction:column}#rangeHud{zoom:.78}#rangeHud div{gap:8px}#rangeHud button{padding:3px 7px}#hud.in-range .hud-right{display:none}}
+.preview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:12px}
+.preview-grid .preview-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 19px;white-space:normal;text-align:left;letter-spacing:0;background:linear-gradient(120deg,#112639eb,#0a1525e8);border-left:2px solid #57b7b3;line-height:1.5}
+.preview-card strong{font-size:21px;font-weight:500;letter-spacing:2px}
+.preview-card small{font-size:13px;color:var(--mint)}
+.preview-card span{color:#b5cbd8;font-size:15px;flex:1}
+.preview-card small:last-child{color:#85bddc}
+.preview-grid .preview-card:hover{background:#163049;border-color:var(--mint)}
+#rangeHud.preview header{display:flex;justify-content:space-between;font-size:14px;color:#87f3da}
+@media(max-width:520px){.demo-wordmark{gap:6px;flex-wrap:wrap}.demo-wordmark .home-actions{gap:5px}.demo-wordmark .home-actions .small{padding:8px 10px}}
+@media(max-width:460px){#rangeHud.preview{padding:5px 8px;zoom:.75}#rangeHud.preview nav{gap:4px}#rangeHud.preview button{padding:4px 6px}}

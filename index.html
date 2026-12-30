@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>霓虹裂隙 · v0.9.5</title>
+  <link rel="stylesheet" href="styles/game.css">
+  <link rel="stylesheet" href="styles/immersion.css">
+  <link rel="stylesheet" href="styles/readability.css">
+  <link rel="icon" type="image/svg+xml" href="assets/rift-mark.svg">
+  <link rel="stylesheet" href="styles/audio.css">
+  <link rel="stylesheet" href="styles/upgrade-cards.css">
+  <link rel="stylesheet" href="styles/pause.css">
+  <link rel="stylesheet" href="styles/boss-challenge.css">
+  <link rel="stylesheet" href="styles/range.css">
+  <link rel="stylesheet" href="styles/endless.css">
+</head>
+<body>
+  <canvas id="game" aria-label="霓虹裂隙游戏画面"></canvas>
+  <div class="vignette"></div>
+  <header id="hud" class="hidden">
+    <div class="hud-left"><div class="eyebrow">NEON RIFT <span id="seedLabel"></span></div><div class="room-title"><span id="roomName">觉醒之地</span><small id="sectorLabel">01 / 10</small></div><div class="health"><i id="healthFill"></i><span id="healthText">100 / 100</span></div><div class="xp"><i id="xpFill"></i><span id="xpText"></span></div><div id="nextReward"></div><div class="statline"><span id="levelLabel">LV 01</span><span id="buildLabel">脉冲枪</span></div></div>
+    <div class="hud-center"><span id="objective">清除裂隙生物</span><div id="roomProgress"></div></div>
+    <div class="hud-right"><div class="score"><span id="kills">000</span><small>击破</small></div><div class="top-buttons"><button id="soundBtn" class="small" title="切换音效">声音：关</button><button id="pauseBtn" class="small">暂停 ESC</button></div></div>
+  </header>
+  <div id="combatHud" class="hidden"><div id="comboHud"></div><div id="currencyHud"></div><div id="synergyHud"></div></div>
+  <footer id="bottomHud" class="hidden"><div class="combat-controls"><kbd>WASD</kbd> 移动 · <kbd>TAB</kbd> 构筑</div><div class="skill-dock"><button class="ability" id="dashStatus" title="空格 · 冲刺"></button><button class="ability" id="skillStatus" title="J · 职业技能"></button><button class="ability" id="extra0" title="K · 主动技能 1"></button><button class="ability" id="extra1" title="L · 主动技能 2"></button></div><div id="aimStatus"></div></footer>
+  <div id="bossBar" class="hidden"><div id="bossName">裂隙看守</div><div class="boss-track"><i id="bossFill"></i></div></div>
+  <div id="passiveHud" class="hidden"></div><div id="threatCue" class="hidden" role="status"></div>
+  <div id="toast" role="status"></div>
+  <div id="achievementToast" role="status"></div>
+  <main id="overlay"></main>
+  <div id="codexDock" class="hidden"><div id="codexNotice" role="status"></div><button id="codexBtn" aria-label="打开图鉴与现场档案"><span>▤</span><b>图鉴 / 现场档案</b><i id="codexUnread"></i></button></div>
+  <div id="judgmentCurtain" aria-hidden="true"></div>
+  <div id="judgmentRing" aria-hidden="true"></div>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+  <script src="src/balance.js"></script>
+  <script src="src/content.js"></script>
+  <script src="src/upgrades.js"></script>
+  <script src="src/storage.js"></script>
+  <script src="src/demo-ui.js"></script>
+  <script src="src/menu-motion.js"></script>
+  <script src="src/battlefield.js"></script>
+  <script src="src/render-cache.js"></script>
+  <script src="src/world-art.js"></script>
+  <script src="src/archive-content.js"></script>
+  <script src="src/codex.js"></script>
+  <script src="src/combat-audio.js"></script>
+  <script src="src/audio-engine.js"></script>
+  <script src="src/soundscape.js"></script>
+  <script src="src/expansion.js"></script>
+  <script src="src/techniques.js"></script>
+  <script src="src/boss-challenge.js"></script>
+  <script src="src/range.js"></script>
+  <script src="src/targeting.js"></script>
+  <script src="src/feedback.js"></script>
+  <script src="src/progression.js"></script>
+  <script src="src/companions.js"></script>
+  <script src="src/weapons.js"></script>
+  <script src="src/projectiles.js"></script>
+  <script src="src/battle-view.js"></script>
+  <script src="src/run-menus.js"></script>
+  <script src="src/endless.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
